@@ -1,0 +1,32 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python stages/01_download.py
+    deps:
+    - path: stages/01_download.py
+      hash: md5
+      md5: b3e4491d60ae0295c5290cf027f84958
+      size: 1720
+    outs:
+    - path: download/
+      hash: md5
+      md5: 9987f38a8c36675968807a948044408c.dir
+      size: 4315025
+      nfiles: 2
+  build:
+    cmd: python stages/02_build.py
+    deps:
+    - path: download/
+      hash: md5
+      md5: 9987f38a8c36675968807a948044408c.dir
+      size: 4315025
+      nfiles: 2
+    - path: stages/02_build.py
+      hash: md5
+      md5: f273055763bf497f521d472184c745f5
+      size: 1159
+    outs:
+    - path: brick/drugbank_open.parquet
+      hash: md5
+      md5: 9dbba68362987a4c5e8ed66f48efbcea
+      size: 2105436

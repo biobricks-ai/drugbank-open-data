@@ -1,0 +1,59 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "tables": [{
+    "url": "brick/drugbank_open.parquet",
+    "tableSchema": {
+      "columns": [
+        {
+          "name": "drugbank_id",
+          "titles": "DrugBank ID",
+          "dc:description": "Primary identifier for the drug in DrugBank",
+          "datatype": "string",
+          "required": true,
+          "propertyUrl": "http://schema.org/identifier"
+        },
+        {
+          "name": "accession_numbers",
+          "titles": "Accession Numbers",
+          "dc:description": "Other accession numbers associated with the drug",
+          "datatype": "string"
+        },
+        {
+          "name": "common_name",
+          "titles": "Common Name",
+          "dc:description": "The common name of the drug",
+          "datatype": "string",
+          "propertyUrl": "http://www.w3.org/2000/01/rdf-schema#label"
+        },
+        {
+          "name": "cas",
+          "titles": "CAS Registry Number",
+          "dc:description": "CAS Registry Number",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/CHEMINF_000446"
+        },
+        {
+          "name": "unii",
+          "titles": "UNII",
+          "dc:description": "Unique Ingredient Identifier",
+          "datatype": "string"
+        },
+        {
+          "name": "synonyms",
+          "titles": "Synonyms",
+          "dc:description": "List of synonyms for the drug",
+          "datatype": "string"
+        },
+        {
+          "name": "standard_inchi_key",
+          "titles": "Standard InChI Key",
+          "dc:description": "Standard InChI Key for the chemical structure",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/CHEMINF_000059"
+        }
+      ],
+      "primaryKey": "drugbank_id"
+    }
+  }],
+  "dc:conformsTo": "http://www.w3.org/ns/csvw"
+}

@@ -1,0 +1,7 @@
+.venv/
+.dvc/
+download/
+brick/
+*.pyc
+__pycache__/
+/download
