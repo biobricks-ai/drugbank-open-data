@@ -1,0 +1,42 @@
+{
+  "@context": "../../context/source.context.jsonld",
+  "@type": "dcat:Dataset",
+  "@id": "https://biobricks.ai/bricks/drugbank-open-data",
+  "dcterms:title": "DrugBank Open Data Vocabulary",
+  "dcterms:description": "The DrugBank Open Data drug vocabulary: a list of drugs with DrugBank IDs, common names, CAS Registry Numbers, UNIIs, synonyms, and standard InChIKeys. Built by fetching the 'all-drugbank-vocabulary' download from the latest DrugBank release (go.drugbank.com) and converting it to parquet. This is the small open-data subset DrugBank publishes separately from its full academic knowledgebase.",
+  "dcterms:license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "biobricks:licenseName": "CC0 1.0",
+  "biobricks:licenseClass": "open",
+  "biobricks:merckCommercialUse": "permitted",
+  "dcterms:creator": "DrugBank / OMx Personal Health Analytics Inc.",
+  "dcterms:publisher": "DrugBank (go.drugbank.com)",
+  "biobricks:licenseEvidence": [
+    {
+      "source": "https://go.drugbank.com/releases/latest",
+      "quote": "It is released under a Creative Common's CC0 International License ... the person who associated CC0 with the DrugBank Open Data has waived all copyright and related or neighboring rights to the DrugBank Open Data.",
+      "confidence": "high"
+    },
+    {
+      "source": "stages/01_download.py",
+      "quote": "match = re.search(r'href=\"(/releases/[^\"]+/downloads/all-drugbank-vocabulary)\"', response.text)  # fetches the DrugBank Open Data vocabulary from go.drugbank.com/releases/latest",
+      "confidence": "high"
+    },
+    {
+      "source": "https://reusabledata.org/drugbank.html (via web search of DrugBank 6.0, NAR 2024)",
+      "quote": "DrugBank has released interoperability datasets under a Creative Commons CC0 (public domain) International License, including a 'DrugBank Vocabulary' ... and 'DrugBank Structures'.",
+      "confidence": "medium"
+    }
+  ],
+  "biobricks:reviewed": false,
+  "biobricks:reviewNotes": "Determined by annotation agent (Claude Opus 4.8, schedule-a slice 438-444). The download stage fetches the 'all-drugbank-vocabulary' open-data file from go.drugbank.com/releases/latest, and DrugBank's own release page states this Open Data subset is dedicated CC0 (public domain). NOTE FOR REVIEWER: the brick's existing .bb/brick.jsonld incorrectly asserts CC BY-NC 4.0 (that non-commercial term applies to DrugBank's full academic knowledgebase, NOT the Open Data vocabulary/structures subset this brick uses). I have overridden it to CC0 based on DrugBank's authoritative statement; please confirm the specific downloaded file is the CC0 vocabulary and not the full set.",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "dcat:Dataset",
+      "@id": "https://go.drugbank.com/releases/latest",
+      "dcterms:title": "DrugBank Open Data Vocabulary (all-drugbank-vocabulary)",
+      "dcterms:license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "dcat:downloadURL": "https://go.drugbank.com/releases/latest/downloads/all-drugbank-vocabulary",
+      "dcterms:publisher": "DrugBank"
+    }
+  ]
+}
